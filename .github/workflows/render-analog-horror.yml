@@ -1,6 +1,3 @@
-cd "c:\Users\samik\Downloads\reels studio\analog_horror_project"
-
-@'
 name: Render Analog Horror Reel
 
 on:
@@ -77,4 +74,3 @@ jobs:
             export/bus_dialogue.wav
             export/bus_ambience.wav
             export/bus_sfx.wav
-'@ | Set-Content -Path ".github\workflows\render-analog-horror.yml" -Encoding UTF8
