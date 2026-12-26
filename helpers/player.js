@@ -220,6 +220,7 @@ async function init() {
   // Expose deterministic hooks for Playwright renderer
   window.__CUT_SHEET__ = cutSheet;
   window.__DURATION__ = durationSec;
+  window.__DURATION_SEC__ = durationSec;
   window.__FPS__ = cutSheet.canvas.fps;
   window.__SEEK__ = (timeSec) => {
     pause();

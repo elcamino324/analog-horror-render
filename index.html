@@ -292,6 +292,11 @@
   <audio id="master-audio" src="./export/master_mix.wav" preload="auto" loop></audio>
 
   <script>
+    // Apply render-mode immediately before player.js runs so HUD chrome never flashes
+    if (new URLSearchParams(window.location.search).get('render') === '1') {
+      document.body.classList.add('render-mode');
+    }
+
     // Fit 1080x1920 stage cleanly into preview frame
     function fitStage() {
       if (document.body.classList.contains('render-mode')) return;
