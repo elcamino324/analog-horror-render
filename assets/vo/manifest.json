@@ -1,0 +1,19 @@
+{
+  "notes": "Drop higher-grade ElevenLabs/TTS takes into assets/vo/ using the exact filename listed below (or update 'file'). Supported: .wav, .mp3, .m4a, .flac. Then run: python helpers/build_audio.py",
+  "voice_direction": "Calm, dry, slightly detached late-night municipal broadcast narrator. Steady pacing. No whispering, no theatrical screams, no added hiss.",
+  "lines": [
+    { "id": "L01_hook", "file": "assets/vo/L01_hook.mp3", "text": "If your television powers on at three seventeen AM..." },
+    { "id": "L02_hook_b", "file": "assets/vo/L02_hook_b.mp3", "text": "tuned to Channel Four..." },
+    { "id": "L03_hook_c", "file": "assets/vo/L03_hook_c.mp3", "text": "do not turn it off. Follow these three rules." },
+    { "id": "L04_rule1_hdr", "file": "assets/vo/L04_rule1_hdr.mp3", "text": "Rule one." },
+    { "id": "L05_rule1_body", "file": "assets/vo/L05_rule1_body.mp3", "text": "Do not touch the volume. If the room goes silent, it is not broken. It is calibrating to your breathing." },
+    { "id": "L06_rule2_hdr", "file": "assets/vo/L06_rule2_hdr.mp3", "text": "Rule two." },
+    { "id": "L07_rule2_body", "file": "assets/vo/L07_rule2_body.mp3", "text": "Count the test bars on screen. There should be seven. If an eighth bar flashes red, do not blink." },
+    { "id": "L08_rule3_hdr", "file": "assets/vo/L08_rule3_hdr.mp3", "text": "Rule three." },
+    { "id": "L09_rule3_body", "file": "assets/vo/L09_rule3_body.mp3", "text": "The voice will read your street name and ask you to confirm receipt. Do not answer. Do not whisper it." },
+    { "id": "L10_deadair_setup", "file": "assets/vo/L10_deadair_setup.mp3", "text": "If the screen goes black and the clock freezes at three seventeen..." },
+    { "id": "L11_deadair_beat", "file": "assets/vo/L11_deadair_beat.mp3", "text": "that was not your television." },
+    { "id": "L12_loop_end", "file": "assets/vo/L12_loop_end.mp3", "text": "Check the reflection in the glass. You are still watching." },
+    { "id": "L13_loop_bridge", "file": "assets/vo/L13_loop_bridge.mp3", "text": "And before you look away..." }
+  ]
+}

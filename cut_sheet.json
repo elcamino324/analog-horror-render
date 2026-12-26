@@ -1,0 +1,216 @@
+{
+  "project": "DEAD CHANNEL 04 — MIDNIGHT CALIBRATION PROTOCOL",
+  "version": "1.0.0",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "safe_zone": {
+    "top_pct": 12,
+    "bottom_pct": 22,
+    "caption_y_pct": 66,
+    "side_pct": 8
+  },
+  "active_profile": "short_54s",
+  "profiles": {
+    "short_54s": {
+      "duration_sec": 54.0,
+      "acts": [
+        "act_01_hook",
+        "act_02_rule_one",
+        "act_03_rule_two",
+        "act_04_rule_three",
+        "act_05_dead_air",
+        "act_06_loop"
+      ],
+      "dead_air_windows": [
+        { "start": 38.0, "end": 45.2 }
+      ]
+    },
+    "extended_cut": {
+      "duration_sec": 68.0,
+      "acts": [
+        "act_01_hook",
+        "act_02_rule_one",
+        "act_03_rule_two",
+        "act_04_rule_three",
+        "act_05_dead_air",
+        "act_06_loop",
+        "act_bonus_appendix"
+      ],
+      "dead_air_windows": [
+        { "start": 38.0, "end": 45.2 }
+      ]
+    }
+  },
+  "acts": [
+    {
+      "id": "act_01_hook",
+      "module": "./compositions/act_01_hook.js",
+      "title": "Hook & Directive",
+      "start": 0.0,
+      "end": 9.4
+    },
+    {
+      "id": "act_02_rule_one",
+      "module": "./compositions/act_02_rule_one.js",
+      "title": "Rule 01 — Volume",
+      "start": 9.4,
+      "end": 19.0
+    },
+    {
+      "id": "act_03_rule_two",
+      "module": "./compositions/act_03_rule_two.js",
+      "title": "Rule 02 — Test Bars",
+      "start": 19.0,
+      "end": 28.5
+    },
+    {
+      "id": "act_04_rule_three",
+      "module": "./compositions/act_04_rule_three.js",
+      "title": "Rule 03 — Call Sign",
+      "start": 28.5,
+      "end": 38.0
+    },
+    {
+      "id": "act_05_dead_air",
+      "module": "./compositions/act_05_dead_air.js",
+      "title": "Dead-Air Drop",
+      "start": 38.0,
+      "end": 45.4
+    },
+    {
+      "id": "act_06_loop",
+      "module": "./compositions/act_06_loop.js",
+      "title": "Reflection & Loop",
+      "start": 45.4,
+      "end": 54.0
+    },
+    {
+      "id": "act_bonus_appendix",
+      "module": "./compositions/act_bonus_appendix.js",
+      "title": "Bonus Addendum 04",
+      "start": 54.0,
+      "end": 68.0
+    }
+  ],
+  "vo_lines": [
+    {
+      "id": "L01_hook",
+      "start": 0.15,
+      "slot_end": 3.45,
+      "text": "If your television powers on at three seventeen AM...",
+      "caption": "IF YOUR TELEVISION POWERS ON AT 03:17 AM"
+    },
+    {
+      "id": "L02_hook_b",
+      "start": 3.55,
+      "slot_end": 5.05,
+      "text": "tuned to Channel Four...",
+      "caption": "TUNED TO CHANNEL 04"
+    },
+    {
+      "id": "L03_hook_c",
+      "start": 5.15,
+      "slot_end": 9.3,
+      "text": "do not turn it off. Follow these three rules.",
+      "caption": "DO NOT TURN IT OFF. FOLLOW THESE THREE RULES."
+    },
+    {
+      "id": "L04_rule1_hdr",
+      "start": 9.5,
+      "slot_end": 10.4,
+      "text": "Rule one.",
+      "caption": "RULE ONE"
+    },
+    {
+      "id": "L05_rule1_body",
+      "start": 10.55,
+      "slot_end": 18.8,
+      "text": "Do not touch the volume. If the room goes silent, it is not broken. It is calibrating to your breathing.",
+      "caption": "DO NOT TOUCH THE VOLUME"
+    },
+    {
+      "id": "L06_rule2_hdr",
+      "start": 19.1,
+      "slot_end": 20.05,
+      "text": "Rule two.",
+      "caption": "RULE TWO"
+    },
+    {
+      "id": "L07_rule2_body",
+      "start": 20.2,
+      "slot_end": 28.25,
+      "text": "Count the test bars on screen. There should be seven. If an eighth bar flashes red, do not blink.",
+      "caption": "COUNT THE TEST BARS ON SCREEN"
+    },
+    {
+      "id": "L08_rule3_hdr",
+      "start": 28.6,
+      "slot_end": 29.6,
+      "text": "Rule three.",
+      "caption": "RULE THREE"
+    },
+    {
+      "id": "L09_rule3_body",
+      "start": 29.75,
+      "slot_end": 37.5,
+      "text": "The voice will read your street name and ask you to confirm receipt. Do not answer. Do not whisper it.",
+      "caption": "DO NOT CONFIRM RECEIPT"
+    },
+    {
+      "id": "L10_deadair_setup",
+      "start": 38.25,
+      "slot_end": 42.3,
+      "text": "If the screen goes black and the clock freezes at three seventeen...",
+      "caption": "IF THE CLOCK FREEZES AT 03:17"
+    },
+    {
+      "id": "L11_deadair_beat",
+      "start": 43.4,
+      "slot_end": 45.1,
+      "text": "that was not your television.",
+      "caption": "THAT WAS NOT YOUR TELEVISION"
+    },
+    {
+      "id": "L12_loop_end",
+      "start": 45.8,
+      "slot_end": 50.2,
+      "text": "Check the reflection in the glass. You are still watching.",
+      "caption": "CHECK THE REFLECTION IN THE GLASS"
+    },
+    {
+      "id": "L13_loop_bridge",
+      "start": 51.4,
+      "slot_end": 53.2,
+      "text": "And before you look away...",
+      "caption": "AND BEFORE YOU LOOK AWAY"
+    }
+  ],
+  "sfx_cues": [
+    { "id": "crt_power_on", "time": 0.05, "gain_db": -6.0, "type": "crt_power" },
+    { "id": "card_hit_ch4", "time": 3.50, "gain_db": -5.0, "type": "rule_hit" },
+    { "id": "relay_click_01", "time": 5.10, "gain_db": -7.0, "type": "relay_click" },
+    { "id": "rule_hit_01", "time": 9.40, "gain_db": -3.5, "type": "rule_hit" },
+    { "id": "relay_click_02", "time": 14.50, "gain_db": -8.0, "type": "relay_click" },
+    { "id": "rule_hit_02", "time": 19.00, "gain_db": -3.5, "type": "rule_hit" },
+    { "id": "test_pip_soft", "time": 20.30, "gain_db": -10.5, "type": "test_pip" },
+    { "id": "alert_pulse_red", "time": 24.40, "gain_db": -4.5, "type": "alert_pulse" },
+    { "id": "rule_hit_03", "time": 28.50, "gain_db": -3.5, "type": "rule_hit" },
+    { "id": "click_card_a", "time": 34.10, "gain_db": -7.5, "type": "relay_click" },
+    { "id": "click_card_b", "time": 35.60, "gain_db": -7.5, "type": "relay_click" },
+    { "id": "click_card_c", "time": 36.85, "gain_db": -7.5, "type": "relay_click" },
+    { "id": "signal_drop", "time": 38.00, "gain_db": -4.0, "type": "signal_drop" },
+    { "id": "sub_drop_twist", "time": 43.35, "gain_db": -3.0, "type": "sub_drop" },
+    { "id": "relay_click_loop", "time": 51.25, "gain_db": -7.0, "type": "relay_click" },
+    { "id": "signal_tear_end", "time": 53.55, "gain_db": -8.0, "type": "signal_drop" }
+  ],
+  "audio_master": {
+    "sample_rate": 48000,
+    "target_lufs": -16.0,
+    "true_peak_db": -1.5,
+    "lra": 7.0,
+    "output_wav": "export/master_mix.wav"
+  }
+}

@@ -1,0 +1,65 @@
+name: Render Analog Horror Reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      generate_missing_vo:
+        description: "Generate missing VO takes via edge-tts before mixing"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Python audio deps
+        run: pip install numpy edge-tts
+
+      - name: Build multi-bus master mix & verify sync
+        run: |
+          if [ "${{ inputs.generate_missing_vo }}" = "true" ]; then
+            python helpers/build_audio.py --generate-missing-vo
+          else
+            python helpers/build_audio.py
+          fi
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Render 1080x1920 30fps MP4
+        run: node helpers/render.mjs
+
+      - name: Upload final MP4 & audio buses
+        uses: actions/upload-artifact@v4
+        with:
+          name: dead-channel-04-render
+          path: |
+            export/dead_channel_04_final.mp4
+            export/master_mix.wav
+            export/bus_dialogue.wav
+            export/bus_ambience.wav
+            export/bus_sfx.wav

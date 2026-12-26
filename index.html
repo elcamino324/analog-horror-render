@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEAD CHANNEL 04 — Analog Horror Preview (1080×1920)</title>
+  <style>
+    :root {
+      --bg: #020202;
+      --white: #f4f4f0;
+      --dim: #8a8a85;
+      --red: #e51b1b;
+      --amber: #d4a24c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0b0b0c;
+      color: var(--white);
+      font-family: "Montserrat", "Inter", "Segoe UI", Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px;
+    }
+
+    /* Render mode: exact 1080x1920 full-bleed canvas for Playwright capture */
+    body.render-mode {
+      display: block;
+      padding: 0;
+      margin: 0;
+      background: #000;
+      width: 1080px;
+      height: 1920px;
+    }
+    body.render-mode .studio-hud { display: none !important; }
+    body.render-mode .stage-frame {
+      width: 1080px;
+      height: 1920px;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    body.render-mode #stage {
+      transform: none !important;
+    }
+
+    .stage-frame {
+      position: relative;
+      height: min(78vh, 960px);
+      aspect-ratio: 9 / 16;
+      background: var(--bg);
+      border: 1px solid #262626;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Internal logical canvas is strictly 1080x1920 */
+    #stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: var(--bg);
+      transform-origin: top left;
+    }
+
+    #content-layer {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+
+    /* Illustrated diagram layout (matches style reference 2/ safe-zone framing) */
+    .shot-diagram {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .picto-slot {
+      position: absolute;
+      left: 90px;
+      right: 90px;
+      top: 500px;
+      height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .picto-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .caption-box {
+      position: absolute;
+      left: 92px;
+      right: 92px;
+      top: 1175px; /* ~61–69% Y: safely clears bottom 22% platform UI chrome */
+      text-align: center;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-shadow: 0 0 12px rgba(244, 244, 240, 0.28);
+    }
+
+    .accent-red {
+      color: var(--red);
+      text-shadow: 0 0 16px rgba(229, 27, 27, 0.55);
+    }
+
+    .accent-amber {
+      color: var(--amber);
+      text-shadow: 0 0 14px rgba(212, 162, 76, 0.45);
+    }
+
+    /* Full-frame warning / rule card layout */
+    .shot-card {
+      width: 100%;
+      height: 100%;
+      padding: 0 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 28px;
+    }
+
+    .card-kicker {
+      font-family: "Courier New", monospace;
+      font-size: 28px;
+      letter-spacing: 0.26em;
+      color: var(--dim);
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-shadow: 0 0 18px rgba(244, 244, 240, 0.34);
+    }
+
+    .card-sub {
+      font-family: "Courier New", monospace;
+      font-size: 30px;
+      letter-spacing: 0.2em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    /* Phosphor glows */
+    .glow-white { filter: drop-shadow(0 0 7px rgba(244, 244, 240, 0.38)); }
+    .glow-red   { filter: drop-shadow(0 0 12px rgba(229, 27, 27, 0.65)); }
+    .glow-amber { filter: drop-shadow(0 0 10px rgba(212, 162, 76, 0.55)); }
+
+    #crt-overlay {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+
+    /* Toggleable Shorts/Reels/TikTok Safe-Zone Overlay */
+    #safe-zone-guide {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      display: none;
+      border-top: 230px solid rgba(229, 27, 27, 0.14);
+      border-bottom: 422px solid rgba(229, 27, 27, 0.14);
+      border-left: 86px solid rgba(212, 162, 76, 0.08);
+      border-right: 86px solid rgba(212, 162, 76, 0.08);
+      outline: 2px dashed rgba(212, 162, 76, 0.45);
+      outline-offset: -230px;
+    }
+    #safe-zone-guide.visible { display: block; }
+
+    /* Preview Studio HUD */
+    .studio-hud {
+      width: min(92vw, 760px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #141416;
+      border: 1px solid #2a2a2e;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: #1f1f24;
+      color: var(--white);
+      border: 1px solid #383840;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    button:hover { background: #2c2c34; }
+    button.is-on { background: var(--amber); color: #000; border-color: var(--amber); }
+
+    .act-pill {
+      font-size: 11px;
+      padding: 5px 9px;
+      font-weight: 600;
+    }
+    .act-pill.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    #scrubber {
+      flex: 1;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    #time-readout {
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      color: var(--dim);
+      min-width: 118px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-frame" id="stage-frame">
+    <div id="stage">
+      <div id="content-layer"></div>
+      <canvas id="crt-overlay" width="1080" height="1920"></canvas>
+      <div id="safe-zone-guide"></div>
+    </div>
+  </div>
+
+  <div class="studio-hud">
+    <div class="hud-row">
+      <button id="btn-play">PLAY</button>
+      <button id="btn-loop" class="is-on">LOOP</button>
+      <button id="btn-mute" class="is-on">AUDIO ON</button>
+      <button id="btn-safe">SAFE ZONES</button>
+      <input id="scrubber" type="range" min="0" max="1000" value="0" />
+      <span id="time-readout">00:00.00 / 00:54.00</span>
+    </div>
+    <div class="hud-row" id="act-buttons"></div>
+  </div>
+
+  <audio id="master-audio" src="./export/master_mix.wav" preload="auto" loop></audio>
+
+  <script>
+    // Fit 1080x1920 stage cleanly into preview frame
+    function fitStage() {
+      if (document.body.classList.contains('render-mode')) return;
+      const frame = document.getElementById('stage-frame');
+      const stage = document.getElementById('stage');
+      if (!frame || !stage) return;
+      const scale = frame.clientWidth / 1080;
+      stage.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitStage);
+    window.addEventListener('DOMContentLoaded', fitStage);
+  </script>
+  <script type="module" src="./helpers/player.js"></script>
+</body>
+</html>

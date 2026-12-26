@@ -1,0 +1,40 @@
+{
+  "sample_rate": 48000,
+  "channels": 2,
+  "vo_tts_voice": "en-US-ChristopherNeural",
+  "vo_tts_rate": "-8%",
+  "vo_tts_pitch": "-4Hz",
+  "buses": {
+    "dialogue": {
+      "gain_db": 1.0,
+      "highpass_hz": 85,
+      "lowpass_hz": 7200,
+      "deess_freq_hz": 6400,
+      "deess_gain_db": -3.0,
+      "deess_q": 2.2,
+      "note": "Clean broadcast band-limit only. Zero harsh white noise or hiss."
+    },
+    "ambience": {
+      "gain_db": -11.5,
+      "drone_f1_hz": 46.25,
+      "drone_f2_hz": 69.30,
+      "rumble_lowpass_hz": 160,
+      "tape_bed_dbfs": -44.0,
+      "tape_bed_lowpass_hz": 1600,
+      "duck_under_speech_db": -6.5,
+      "duck_attack_ms": 90,
+      "duck_release_ms": 380,
+      "dead_air_fade_ms": 60
+    },
+    "sfx": {
+      "gain_db": -1.5,
+      "lowpass_hz": 6200,
+      "note": "Crisp mechanical clicks, rule hits, signal drops. Controlled high end."
+    }
+  },
+  "master": {
+    "target_lufs": -16.0,
+    "true_peak_db": -1.5,
+    "lra": 7.0
+  }
+}
