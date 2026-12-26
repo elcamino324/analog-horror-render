@@ -168,7 +168,7 @@ async function init() {
   for (const actId of profile.acts) {
     const meta = actMetaMap.get(actId);
     if (!meta) continue;
-    const mod = await import(meta.module);
+    const mod = await import(new URL(meta.module, document.baseURI).href);
     activeActs.push({ ...meta, mod });
   }
 
@@ -232,5 +232,7 @@ async function init() {
 
 init().catch((err) => {
   console.error('Player initialization failed:', err);
+  window.__RENDER_ERROR__ = err?.stack || err?.message || String(err);
   contentLayer.innerHTML = `<div class="shot-card"><div class="card-title" style="color:#e51b1b;font-size:42px;">LOAD ERROR</div><div class="card-sub">${err.message}</div></div>`;
 });
+
