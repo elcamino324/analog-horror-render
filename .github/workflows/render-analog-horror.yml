@@ -50,13 +50,24 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
 
-      - name: Render 1080x1920 30fps MP4
+      - name: Render 1080x1920 30fps frames
         run: node helpers/render.mjs
+
+      - name: Mux frames and master mix into final MP4
+        run: |
+          mkdir -p export
+          if [ ! -f export/dead_channel_04_final.mp4 ]; then
+            ffmpeg -y -framerate 30 -i .render_frames/frame_%05d.png -i export/master_mix.wav \
+              -c:v libx264 -pix_fmt yuv420p -crf 18 -preset veryfast \
+              -c:a aac -b:a 192k -shortest export/dead_channel_04_final.mp4
+          fi
+          ls -lh export/
 
       - name: Upload final MP4 & audio buses
         uses: actions/upload-artifact@v4
         with:
           name: dead-channel-04-render
+          if-no-files-found: warn
           path: |
             export/dead_channel_04_final.mp4
             export/master_mix.wav
